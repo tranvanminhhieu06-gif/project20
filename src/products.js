@@ -68,7 +68,6 @@ const products = [
       { src: '/img/life-badminton.webp', alt: 'Người chơi cầu lông đeo nhẫn màu bạc' },
       { src: '/img/life-wrist.webp', alt: 'Nhẫn màu bạc trên tay người dùng' },
       { src: '/img/life-car.webp', alt: 'Đeo nhẫn khi lái xe' },
-      { src: '/img/app-ai.webp', alt: 'Màn hình app the Meal: AI đánh giá tổng quan sức khoẻ' },
       { src: '/img/app-next.webp', alt: 'Màn hình app the Meal: gợi ý bước tiếp theo' },
       { src: '/img/app-temp.webp', alt: 'Màn hình app the Meal: xu hướng thân nhiệt' },
       { src: '/img/size-guide.webp', alt: 'Hướng dẫn đo size nhẫn 4 bước và bảng quy đổi' }

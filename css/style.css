@@ -493,3 +493,43 @@ p{margin:0 0 1em}
 .flow .n{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:6px}
 @media (max-width:860px){.flow{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.flow{grid-template-columns:1fr}}
+
+.logo img{display:block;height:30px;width:auto}
+
+
+/* partner strip: track holds 4 copies, moving by half of it loops seamlessly */
+.marquee{overflow:hidden}
+.marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.partner-card{flex:none;width:200px;margin-right:16px;padding:16px;background:#fff;border:1px solid #E6E3DC;border-radius:16px;text-align:center}
+.partner-logo{height:64px;display:grid;place-items:center}
+.partner-logo img{max-width:120px;max-height:64px;width:auto;height:auto}
+.partner-card h3{font-size:15px;margin:10px 0 4px}
+.partner-card p{font-size:13px;line-height:1.45;margin:0;color:#4a5568}
+@media (prefers-reduced-motion:reduce){.marquee-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;row-gap:16px}.partner-card[aria-hidden]{display:none}}
+
+/* 5 pillars, laid out like the Phinfit slide */
+.pillars{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.pillar{display:flex;flex-direction:column;align-items:center;gap:20px}
+.pillar p{align-self:stretch;flex:1;margin:0;padding:18px 12px;background:#1B7F6B;color:#fff;border-radius:20px;text-align:center;font-weight:600;font-size:14px;line-height:1.5}
+.pillar img{width:auto;height:72px;max-width:100%;object-fit:contain;mix-blend-mode:multiply}
+/* desktop with a mouse: icons hide behind the text block until it is hovered or focused; touch screens always see them */
+@media (hover:hover) and (min-width:901px){
+.pillars{align-items:start}
+.pillar p{flex:none;min-height:230px;position:relative;z-index:1;transition:min-height .35s var(--ease)}
+.pillar img{opacity:0;transform:translateY(-70px) scale(.4);transition:opacity .35s var(--ease),transform .35s var(--ease)}
+.pillars:has(.pillar:hover,.pillar:focus-visible) .pillar:not(:hover,:focus-visible) p{min-height:205px}
+.pillars .pillar:hover p,.pillars .pillar:focus-visible p{min-height:270px}
+.pillar:hover img,.pillar:focus-visible img{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion:reduce){.pillar p,.pillar img{transition:none}}
+@media (max-width:900px){.pillars{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.pillars{grid-template-columns:1fr}}
+
+/* achievements, laid out like the Phinfit slide */
+.awards{display:grid;grid-template-columns:289fr 268fr 533fr;gap:20px;align-items:center}
+.awards ul{grid-column:1/3;margin:0;padding-left:20px;font-size:19px;font-weight:600;line-height:1.7;color:#1B7F6B}
+.awards img{width:100%;height:auto;border:2px solid var(--navy);border-radius:20px;background:#fff}
+.awards .award-fb{grid-column:3}
+@media (max-width:720px){.awards{grid-template-columns:1fr 1fr}.awards ul,.awards .award-fb,.awards .award-zoom{grid-column:1/-1}}

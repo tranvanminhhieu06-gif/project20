@@ -22,10 +22,10 @@ const C = cfg.company;
 /* Layout                                                              */
 /* ------------------------------------------------------------------ */
 function layout({ title, desc, path = '/', body, jsonld = [], ogImage = '/img/card-pro.webp', bodyClass = '', noindex = false }) {
-  const fullTitle = title ? `${title} | the.Meal` : 'the.Meal — Nhẫn & cân thông minh chăm sóc sức khoẻ';
+  const fullTitle = title ? `${title} | Phinfit` : 'Phinfit — Nhẫn & cân thông minh chăm sóc sức khoẻ';
   const url = cfg.siteUrl + (BASE ? BASE + path : path);
   const navItems = [
-    [u('/'), 'Trang chủ'], [u('/san-pham'), 'Sản phẩm'], [u('/#he-sinh-thai'), 'App the Meal'],
+    [u('/'), 'Trang chủ'], [u('/san-pham'), 'Sản phẩm'],
     [u('/hop-tac'), 'Hợp tác đại lý'], [u('/tin-tuc'), 'Tin tức'], [u('/lien-he'), 'Liên hệ']
   ];
   const orgLd = {
@@ -39,7 +39,7 @@ function layout({ title, desc, path = '/', body, jsonld = [], ogImage = '/img/ca
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
-<meta name="description" content="${esc(desc || 'the.Meal — hệ sinh thái thiết bị chăm sóc sức khoẻ cho người Việt: nhẫn thông minh Meal Ring Active, Active Pro và cân thông minh Meal Fit Insight. Đồng bộ app the Meal, AI gợi ý cá nhân hoá.')}">
+<meta name="description" content="${esc(desc || 'Phinfit — hệ sinh thái thiết bị chăm sóc sức khoẻ cho người Việt: nhẫn thông minh Meal Ring Active, Active Pro và cân thông minh Meal Fit Insight. Đồng bộ app the Meal, AI gợi ý cá nhân hoá.')}">
 ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="canonical" href="${esc(url)}">
 <meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
@@ -60,7 +60,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 </div></div>
 <header class="header" id="top">
   <div class="wrap">
-    <a class="logo" href="${u('/')}" aria-label="the.Meal — trang chủ">the<b>.</b>Meal</a>
+    <a class="logo" href="${u('/')}" aria-label="Phinfit — trang chủ"><img src="${u('/img/logo-phinfit.png')}" alt="Phinfit" width="315" height="63"></a>
     <nav class="nav" id="nav" aria-label="Điều hướng chính">
       ${navItems.map(([h, t]) => `<a href="${h}"${(h === u(path) || (path === '/' && h === u('/'))) ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
     </nav>
@@ -76,7 +76,7 @@ ${body}
 </main>
 ${footer()}
 <div class="fab" aria-label="Liên hệ nhanh">
-  <a class="zalo" href="${esc(C.zalo)}" target="_blank" rel="noopener" aria-label="Chat Zalo với the.Meal">Zalo</a>
+  <a class="zalo" href="${esc(C.zalo)}" target="_blank" rel="noopener" aria-label="Chat Zalo với Phinfit">Zalo</a>
   <a class="call" href="tel:${C.hotlineRaw}" aria-label="Gọi hotline ${C.hotline}">${icon('phone')}</a>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -99,7 +99,7 @@ function footer() {
   <div class="wrap">
     <div class="f-grid">
       <div>
-        <a class="logo" href="${u('/')}" style="font-size:28px">the<b>.</b>Meal</a>
+        <a class="logo" href="${u('/')}"><img src="${u('/img/logo-phinfit-white.png')}" alt="Phinfit" width="315" height="63"></a>
         <p style="margin-top:14px">Hệ sinh thái chăm sóc sức khoẻ chủ động &amp; toàn diện dành cho người Việt — ăn đúng, vận động đủ, ngủ sâu và sống khoẻ mỗi ngày.</p>
         <div class="socials">${social.map(([h, i, l]) => `<a href="${esc(h)}" target="_blank" rel="noopener" aria-label="${l}">${icon(i)}</a>`).join('')}</div>
       </div>
@@ -115,7 +115,7 @@ function footer() {
       <div>
         <h3>Liên hệ</h3>
         <ul>
-          <li>${C.name}</li>
+          <li>${esc(C.name)}</li>
           <li>${esc(C.address)}</li>
           <li><a href="tel:${C.hotlineRaw}">Hotline: ${C.hotline}</a></li>
           <li><a href="mailto:${C.email}">${C.email}</a></li>
@@ -124,7 +124,7 @@ function footer() {
       </div>
     </div>
     <div class="f-bottom">
-      <span>© ${new Date().getFullYear()} ${C.name}. Mọi quyền được bảo lưu.</span>
+      <span>© ${new Date().getFullYear()} ${esc(C.name)}. Mọi quyền được bảo lưu.</span>
       <span>Sản phẩm không phải thiết bị y tế, không thay thế chẩn đoán của bác sĩ.</span>
     </div>
   </div>
@@ -220,8 +220,8 @@ const FAQS = [
   ['Thiết bị dùng với ứng dụng nào?', 'Nhẫn Meal Ring và cân Meal Fit Insight đồng bộ qua Bluetooth với ứng dụng the Meal trên Android và iOS. Mọi chỉ số được gom về một nơi, AI chấm điểm và gợi ý hành động mỗi ngày.'],
   ['Cả gia đình có dùng chung cân Meal Fit Insight được không?', 'Được. Cân tự bật và nhận diện người dùng, hỗ trợ nhiều thành viên. Tải trọng tối đa 180kg.'],
   ['Kết quả đo có thay thế được thiết bị y tế không?', 'Không. Sản phẩm giúp bạn theo dõi xu hướng sức khoẻ; mọi gợi ý từ AI chỉ mang tính tham khảo, không thay thế tư vấn dinh dưỡng hoặc chẩn đoán y khoa.'],
-  ['Tôi là chủ phòng tập / nhà thuốc / cửa hàng healthy, có thể hợp tác phân phối không?', `Có. the.Meal tìm kiếm đối tác phân phối và tích hợp giải pháp trọn gói (thiết bị + app + khoá học). Đăng ký tại trang <a href="${u('/hop-tac')}">Hợp tác đại lý</a>, đội ngũ sẽ liên hệ và gửi chính sách hợp tác chi tiết.`],
-  ['Tôi có thể thanh toán bằng cách nào?', 'Bạn có thể thanh toán khi nhận hàng (COD) hoặc chuyển khoản ngân hàng. Sau khi đặt, nhân viên the.Meal sẽ gọi xác nhận đơn.']
+  ['Tôi là chủ phòng tập / nhà thuốc / cửa hàng healthy, có thể hợp tác phân phối không?', `Có. Phinfit tìm kiếm đối tác phân phối và tích hợp giải pháp trọn gói (thiết bị + app + khoá học). Đăng ký tại trang <a href="${u('/hop-tac')}">Hợp tác đại lý</a>, đội ngũ sẽ liên hệ và gửi chính sách hợp tác chi tiết.`],
+  ['Tôi có thể thanh toán bằng cách nào?', 'Bạn có thể thanh toán khi nhận hàng (COD) hoặc chuyển khoản ngân hàng. Sau khi đặt, nhân viên Phinfit sẽ gọi xác nhận đơn.']
 ];
 function faq() {
   return `<div class="faq">${FAQS.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${f[0]}</summary><div class="ans">${f[1]}</div></details>`).join('')}</div>`;
@@ -258,7 +258,7 @@ function home() {
   </div>`;
 
   const body = `
-<section class="hero" aria-roledescription="carousel" aria-label="Sản phẩm nổi bật" id="hero">
+<section class="hero" aria-roledescription="carousel" aria-label="Banner nổi bật" id="hero">
   <div class="slides" id="slides" aria-live="off">
     ${slide(A, 'cream', { h: 'h1', eyebrow: 'Meal Ring Active · Nhẫn thông minh',
       title: 'Hiểu cơ thể mình, <span class="hl">ngay trên ngón tay.</span>',
@@ -289,12 +289,28 @@ function home() {
   <div class="ts"><span class="ic">${icon('phone')}</span><span><b>Tư vấn tận tâm</b>Hotline ${C.hotline}</span></div>
 </div></div>
 
+<section class="section" id="doi-tac-phinfit">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Tính đến 15/11/2026</span>
+      <h2 class="h2">Đối tác <span class="hl">của Phinfit</span></h2>
+    </div>
+  </div>
+  <div class="marquee">
+    <div class="marquee-track">
+      ${(list => [0, 1, 2, 3].map(k => list.map(([f, w, h, n, d]) => `<article class="partner-card"${k ? ' aria-hidden="true"' : ''}><div class="partner-logo"><img src="${u('/img/partner-' + f + '.jpg')}" alt="Logo ${n}" width="${w}" height="${h}"></div><h3>${n}</h3><p>${d}</p></article>`).join('')).join(''))([['themeal', 232, 52, 'the.Meal', 'App và thiết bị theo dõi sức khoẻ cho người Việt.'],
+         ['itramed', 140, 140, 'ITRAMED', 'Viện nghiên cứu y học cổ truyền.'],
+         ['mt', 130, 84, 'M&amp;T Group', 'Công ty marketing và truyền thông.']])}
+    </div>
+  </div>
+</section>
+
 <section class="section section--white" id="van-de">
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow">Dành cho người bận rộn</span>
       <h2 class="h2">Muốn sống khoẻ chủ động, <span class="hl">nhưng không có thời gian?</span></h2>
-      <p class="lead">Eat clean, tập gym, yoga, chạy bộ… bạn đã cố gắng. the.Meal giúp mọi nỗ lực đó được đo lường, được đồng hành và có cơ sở khoa học.</p>
+      <p class="lead">Eat clean, tập gym, yoga, chạy bộ… bạn đã cố gắng. Phinfit giúp mọi nỗ lực đó được đo lường, được đồng hành và có cơ sở khoa học.</p>
     </div>
     <div class="grid g-3">
       ${[['hourglass', 'Không có thời gian theo dõi cơ thể', 'Lịch làm việc kín, khó ghi chép giấc ngủ, vận động, cân nặng mỗi ngày.', 'Nhẫn đo tự động 24/7, cân đọc 40+ chỉ số trong một bước — mọi thứ tự đồng bộ về app, không cần nhập tay.'],
@@ -305,14 +321,20 @@ function home() {
   </div>
 </section>
 
-<section class="section" id="san-pham">
+<section class="section" id="tru-cot">
   <div class="wrap">
     <div class="sec-head center">
-      <span class="eyebrow">Hệ sinh thái thiết bị the.Meal</span>
-      <h2 class="h2">Chọn thiết bị <span class="hl">phù hợp với bạn</span></h2>
-      <p class="lead">Hai dòng nhẫn thông minh theo dõi 24/7 và một chiếc cân phân tích thành phần cơ thể — cùng chuẩn hoá dữ liệu trên một ứng dụng duy nhất.</p>
+      <span class="eyebrow">Cộng đồng Phinfit</span>
+      <h2 class="h2">5 trụ cột <span class="hl">cộng đồng</span></h2>
     </div>
-    <div class="grid g-3">${products.map(p => productCard(p)).join('')}</div>
+    <div class="pillars">
+      ${[['Chia sẻ và truyền động lực cho nhau về phong cách sống chủ động, lành mạnh, sống khỏe mỗi ngày', 96, 96],
+         ['Tổ chức chuỗi "Chạm sức khỏe" Zoom Online / Offline trao đổi về các chủ đề chăm sóc sức khỏe', 146, 120],
+         ['Tổ chức các hoạt động kết nối thành viên như cùng vận động thể thao, khóa học, các cuộc thi, chương trình trải nghiệm, thiện nguyện,...', 204, 116],
+         ['Kết nối các sản phẩm/dịch vụ sức khỏe chất lượng đến với thành viên và deal được chính sách tốt nhất cho thành viên', 102, 114],
+         ['Kết nối cơ hội uy tín và đồng hành cùng thành viên gia tăng thu nhập trong lĩnh vực sức khỏe', 122, 110]]
+        .map(([t, w, h], i) => `<div class="pillar" tabindex="0"><p>${t}</p><img src="${u('/img/pillar-' + (i + 1) + '.jpg')}" alt="" width="${w}" height="${h}" loading="lazy"></div>`).join('')}
+    </div>
   </div>
 </section>
 
@@ -329,28 +351,6 @@ function home() {
     <div class="split-media reveal" style="max-width:420px;justify-self:center;border-radius:32px">
       <video src="${u('/img/ring-measure.mp4')}" poster="${u('/img/ring-measure-poster.jpg')}" autoplay muted loop playsinline preload="metadata" aria-label="Video nhẫn Meal Ring đang đo trên ngón tay" style="width:100%;aspect-ratio:9/16;object-fit:cover"></video>
     </div>
-  </div>
-</section>
-
-<section class="section section--navy on-dark" id="he-sinh-thai">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow">Ứng dụng the Meal</span>
-      <h2 class="h2">Một vòng lặp khép kín, <span class="hl">cải thiện mỗi ngày.</span></h2>
-      <p class="lead">the Meal biến chỉ số từ thiết bị thành insight dễ hiểu và một hành động nhỏ mỗi ngày — rồi đo lại kết quả, liên tục cải thiện.</p>
-    </div>
-    <div class="loop">
-      ${[['Bước 1', 'Ghi nhận', 'Thiết bị đo chỉ số cơ thể liên tục, tự động đồng bộ về app.'],
-         ['Bước 2', 'Phân tích', 'AI chuẩn hoá dữ liệu thành biểu đồ trực quan và Điểm Sức Khoẻ theo ngày, tuần, tháng.'],
-         ['Bước 3', 'Tư vấn', 'Gợi ý & cảnh báo cá nhân hoá, dễ hiểu, đúng lúc bạn cần.'],
-         ['Bước 4', 'Hành động', 'Micro-habit & kế hoạch mỗi tuần, đo lại kết quả và bắt đầu chu kỳ mới.']]
-        .map(s => `<div class="loop-step reveal"><span class="k">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('')}
-    </div>
-    <div class="phones" tabindex="0" aria-label="Ảnh màn hình ứng dụng the Meal">
-      ${[['app-sleep', 'Điểm giấc ngủ'], ['app-hrv', 'Biến thiên nhịp tim'], ['app-ai', 'AI đánh giá tổng quan'], ['app-next', 'Gợi ý bước tiếp theo'], ['app-spo2', 'SpO₂ trong ngày'], ['app-family', 'Sức khoẻ cả nhà']]
-        .map(([f, c]) => `<figure class="phone reveal"><img src="${u(`/img/${f}.webp`)}" alt="Màn hình app the Meal: ${c}" width="560" height="1200" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('')}
-    </div>
-    <p class="center" style="color:#9FB0CC;font-size:14px;margin-top:20px">Mọi gợi ý từ AI chỉ mang tính tham khảo, không thay thế tư vấn dinh dưỡng hoặc y khoa chuyên môn.</p>
   </div>
 </section>
 
@@ -396,33 +396,27 @@ function home() {
   </div>
 </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Nhật ký the.Meal</span>
-      <h2 class="h2">Đeo mọi lúc, <span class="hl">đo mọi nơi.</span></h2>
-    </div>
-    <div class="life">
-      <figure class="reveal"><img src="${u('/img/life-badminton.webp')}" alt="Chơi cầu lông khi đeo nhẫn Meal Ring màu bạc" loading="lazy"><figcaption>Khi chơi thể thao</figcaption></figure>
-      <figure class="reveal"><img src="${u('/img/life-bottle.webp')}" alt="Đeo nhẫn màu đen khi tập luyện" loading="lazy"><figcaption>Tập luyện</figcaption></figure>
-      <figure class="reveal"><img src="${u('/img/scale-room.webp')}" alt="Đo thành phần cơ thể tại phòng khách" loading="lazy"><figcaption>Tại nhà</figcaption></figure>
-      <figure class="reveal"><img src="${u('/img/life-wrist.webp')}" alt="Nhẫn màu bạc trên tay" loading="lazy"><figcaption>Đi làm</figcaption></figure>
-      <figure class="reveal"><img src="${u('/img/scale-handle.webp')}" alt="Cầm tay cầm điện cực của cân" loading="lazy"><figcaption>Đo 8 điện cực</figcaption></figure>
-    </div>
-  </div>
-</section>
-
 <section class="section section--white" id="chon-size">
   <div class="wrap">${sizeGuide()}</div>
 </section>
 
-<section class="section" id="chung-nhan">
+<section class="section" id="thanh-tuu">
   <div class="wrap">
     <div class="sec-head center">
-      <span class="eyebrow">An tâm sử dụng</span>
-      <h2 class="h2">Đạt chuẩn chứng nhận quốc tế</h2>
+      <span class="eyebrow">Tính đến 15/11/2026</span>
+      <h2 class="h2">Thành tựu <span class="hl">Phinfit</span></h2>
     </div>
-    <div class="grid g-4">${certs()}</div>
+    <div class="awards">
+      <ul>
+        <li>Cộng đồng Facebook với gần 2000 thành viên</li>
+        <li>Cộng đồng Zalo với gần 40 thành viên</li>
+        <li>Tổ chức workshop "Chạm sức khỏe số 1" online Zoom với 15 thành viên tham dự</li>
+      </ul>
+      <img class="award-fb" src="${u('/img/award-fb.jpg')}" alt="Nhóm Facebook Chạm sức khỏe, 2,0K thành viên" width="533" height="211" loading="lazy">
+      <img class="award-zalo" src="${u('/img/award-zalo.jpg')}" alt="Nhóm Zalo Chạm sức khỏe, 36 thành viên" width="289" height="266" loading="lazy">
+      <img class="award-poster" src="${u('/img/award-poster.jpg')}" alt="Poster workshop Chạm sức khỏe số 1: Chăm sóc hệ tiêu hóa" width="268" height="266" loading="lazy">
+      <img class="award-zoom" src="${u('/img/award-zoom.jpg')}" alt="Buổi Zoom Chăm sóc hệ tiêu hóa" width="533" height="266" loading="lazy">
+    </div>
   </div>
 </section>
 
@@ -462,21 +456,7 @@ function home() {
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="final on-dark reveal">
-      <div>
-        <span class="eyebrow">Bắt đầu hành trình sống khoẻ</span>
-        <h2 class="h2" style="margin-top:12px">Ăn đúng, vận động đủ, ngủ sâu — <span class="hl">bắt đầu từ hôm nay.</span></h2>
-        <p class="lead">Đặt hàng online, thanh toán khi nhận hàng. Nhân viên the.Meal sẽ gọi xác nhận và tư vấn size miễn phí.</p>
-        <div class="hero-ctas"><a class="btn btn-primary" href="${u('/san-pham')}">Chọn sản phẩm ${icon('arrow')}</a><a class="btn btn-ghost" href="tel:${C.hotlineRaw}">${icon('phone')} ${C.hotline}</a></div>
-      </div>
-      <div class="mini-prods" aria-hidden="true">
-        <img src="${u('/img/ring-active.webp')}" alt="" loading="lazy"><img src="${u('/img/ring-pro.webp')}" alt="" loading="lazy"><img src="${u('/img/scale.webp')}" alt="" loading="lazy" style="background:#fff">
-      </div>
-    </div>
-  </div>
-</section>`;
+`;
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map(f => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1].replace(/<[^>]+>/g, '') } })) };
   return layout({ path: '/', body, jsonld: [faqLd, ...products.map(productLd)] });
 }
@@ -494,7 +474,7 @@ function productList() {
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="${u('/')}">Trang chủ</a></li><li aria-current="page">Sản phẩm</li></ol></nav>
   <div class="page-head sec-head">
-    <span class="eyebrow">Cửa hàng the.Meal</span>
+    <span class="eyebrow">Cửa hàng Phinfit</span>
     <h1 class="h1">Thiết bị chăm sóc sức khoẻ</h1>
     <p class="lead">Nhẫn thông minh và cân thông minh — đồng bộ một ứng dụng the Meal, AI gợi ý cá nhân hoá mỗi ngày.</p>
   </div>
@@ -658,7 +638,7 @@ function checkoutPage() {
       </fieldset>
       <p class="form-alert" id="formAlert" role="alert"></p>
       <button class="btn btn-primary btn-block" type="submit" id="placeBtn">Đặt hàng ${icon('arrow')}</button>
-      <p class="hint center" style="margin:0">Bằng việc đặt hàng, bạn đồng ý với <a href="${u('/chinh-sach/bao-mat')}">Chính sách bảo mật</a> của the.Meal.</p>
+      <p class="hint center" style="margin:0">Bằng việc đặt hàng, bạn đồng ý với <a href="${u('/chinh-sach/bao-mat')}">Chính sách bảo mật</a> của Phinfit.</p>
     </form>
     <aside class="summary" aria-labelledby="sumTitle">
       <h2 id="sumTitle">Đơn hàng của bạn</h2>
@@ -686,13 +666,13 @@ function successPage(order) {
         <p style="margin:0 0 6px"><b>Ngân hàng:</b> ${esc(b.name)}</p><p style="margin:0 0 6px"><b>Số tài khoản:</b> ${esc(b.account)}</p>
         <p style="margin:0 0 6px"><b>Chủ tài khoản:</b> ${esc(b.holder)}</p><p style="margin:0 0 6px"><b>Số tiền:</b> ${vnd(order.total)}</p>
         <p style="margin:0"><b>Nội dung:</b> ${order.code}</p></div></div>`
-    : `<div class="bank" style="grid-template-columns:1fr"><p style="margin:0">Nhân viên the.Meal sẽ gửi thông tin chuyển khoản khi gọi xác nhận đơn. ${DEV ? todo('Cấu hình BANK_BIN, BANK_ACCOUNT, BANK_HOLDER để hiện mã QR') : ''}</p></div>`);
+    : `<div class="bank" style="grid-template-columns:1fr"><p style="margin:0">Nhân viên Phinfit sẽ gửi thông tin chuyển khoản khi gọi xác nhận đơn. ${DEV ? todo('Cấu hình BANK_BIN, BANK_ACCOUNT, BANK_HOLDER để hiện mã QR') : ''}</p></div>`);
   const body = `
 <div class="wrap"><div class="success">
   <div class="stepper" style="justify-content:center" aria-label="Tiến trình đặt hàng"><span class="done"><i>${icon('check')}</i>Giỏ hàng</span><span class="sep"></span><span class="done"><i>${icon('check')}</i>Thông tin</span><span class="sep"></span><span class="on"><i>3</i>Hoàn tất</span></div>
   <div class="tick">${icon('check')}</div>
   <h1 class="h1">Cảm ơn ${esc(order.customer.name)}, đơn hàng đã được ghi nhận!</h1>
-  <p class="lead" style="margin-inline:auto">Mã đơn <b>${order.code}</b>. Nhân viên the.Meal sẽ gọi <b>${esc(order.customer.phone)}</b> để xác nhận trong giờ làm việc.</p>
+  <p class="lead" style="margin-inline:auto">Mã đơn <b>${order.code}</b>. Nhân viên Phinfit sẽ gọi <b>${esc(order.customer.phone)}</b> để xác nhận trong giờ làm việc.</p>
   <div class="order-box">
     <h2 class="h3">Chi tiết đơn hàng</h2>
     ${order.items.map(it => `<div class="mini-line"><img src="${u(it.image)}" alt=""><div><b>${esc(it.name)}</b><br>${esc(it.colorName)}${it.size ? ' · Size ' + esc(it.size) : ''} · SL ${it.qty}</div><b>${vnd(it.price * it.qty)}</b></div>`).join('')}
@@ -711,7 +691,7 @@ function contactPage() {
 <div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="${u('/')}">Trang chủ</a></li><li aria-current="page">Liên hệ</li></ol></nav>
   <div class="page-head sec-head"><span class="eyebrow">Liên hệ</span><h1 class="h1">Chúng tôi luôn sẵn sàng tư vấn</h1>
-  <p class="lead">Cần chọn size, so sánh sản phẩm hay mua số lượng lớn làm quà tặng doanh nghiệp? Để lại thông tin — the.Meal sẽ gọi lại cho bạn.</p></div>
+  <p class="lead">Cần chọn size, so sánh sản phẩm hay mua số lượng lớn làm quà tặng doanh nghiệp? Để lại thông tin — Phinfit sẽ gọi lại cho bạn.</p></div>
   <div class="split" style="align-items:start;padding-bottom:96px">
     <div class="contact-card">
       <ul class="info-list">
@@ -724,7 +704,7 @@ function contactPage() {
       </ul>
       <h2 class="h3" style="margin-top:28px">Kênh chính thức &amp; cộng đồng</h2>
       <ul class="channels">${[...C.socials, ...C.communities].map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="ic">${icon(x.icon)}</span><span><b>${esc(x.label)}</b><small>${esc(x.note || ({ facebook: 'Facebook', youtube: 'YouTube', tiktok: 'TikTok', threads: 'Threads' })[x.icon])}</small></span>${icon('arrow')}</a></li>`).join('')}</ul>
-      <iframe title="Bản đồ văn phòng the.Meal" src="${C.mapEmbed}" style="width:100%;height:260px;border:0;border-radius:14px;margin-top:24px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <iframe title="Bản đồ văn phòng Phinfit" src="${C.mapEmbed}" style="width:100%;height:260px;border:0;border-radius:14px;margin-top:24px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
     <form id="contactForm" class="form contact-card" data-lead-form data-type="contact" novalidate>
       <h2 class="h3" style="margin:0">Gửi yêu cầu tư vấn</h2>
@@ -746,7 +726,7 @@ function newsPage() {
   <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="${u('/')}">Trang chủ</a></li><li aria-current="page">Tin tức</li></ol></nav>
   <div class="page-head sec-head"><span class="eyebrow">Tin tức &amp; kiến thức</span><h1 class="h1">Sống khoẻ mỗi ngày</h1></div>
   <div class="empty" style="margin-bottom:96px">${icon('news')}<h2 class="h3">Bài viết đang được chuẩn bị</h2>
-  <p class="muted">Kiến thức về giấc ngủ, HRV, thành phần cơ thể và cách dùng thiết bị the.Meal sẽ sớm có tại đây.</p>
+  <p class="muted">Kiến thức về giấc ngủ, HRV, thành phần cơ thể và cách dùng thiết bị Phinfit sẽ sớm có tại đây.</p>
   <a class="btn btn-primary" href="${u('/san-pham')}">Khám phá sản phẩm</a></div>
 </div>`;
   return layout({ title: 'Tin tức', path: '/tin-tuc', body });
@@ -762,13 +742,13 @@ function partnerPage() {
   <div class="wrap split">
     <div>
       <nav class="crumbs" aria-label="Breadcrumb" style="padding:0 0 18px"><ol><li><a href="${u('/')}" style="color:#C9D2E3">Trang chủ</a></li><li aria-current="page" style="color:#fff">Hợp tác đại lý</li></ol></nav>
-      <span class="eyebrow">Chương trình đối tác the.Meal</span>
+      <span class="eyebrow">Chương trình đối tác Phinfit</span>
       <h1 class="h-display" style="margin-top:12px">Giải pháp sức khoẻ <span class="hl">trọn gói</span> cho mô hình kinh doanh của bạn.</h1>
       <p class="lead">Thiết bị thông minh + App the Meal + Khoá học dinh dưỡng/thể chất — đồng bộ trong một hệ sinh thái, sẵn sàng để bạn phân phối hoặc tích hợp vào dịch vụ hiện có.</p>
       <div class="hero-ctas"><a class="btn btn-primary" href="#dang-ky">Đăng ký tư vấn hợp tác ${icon('arrow')}</a><a class="btn btn-ghost" href="tel:${C.hotlineRaw}">${icon('phone')} ${C.hotline}</a></div>
     </div>
     <div class="partner-visual" aria-hidden="true">
-      <img src="${u('/img/ring-pro.webp')}" alt="" width="360" height="360"><img src="${u('/img/scale.webp')}" alt="" width="360" height="360"><img src="${u('/img/app-ai.webp')}" alt="" width="360" height="720">
+      <img src="${u('/img/ring-pro.webp')}" alt="" width="360" height="360"><img src="${u('/img/scale.webp')}" alt="" width="360" height="360">
     </div>
   </div>
 </section>
@@ -798,7 +778,7 @@ function partnerPage() {
     </div>
     <h2 class="h3 center" style="margin:56px 0 20px">Quy trình hợp tác</h2>
     <ol class="flow">
-      ${[['Đăng ký', 'Gửi thông tin qua form bên dưới.'], ['Tư vấn', 'the.Meal liên hệ, tìm hiểu mô hình và gửi chính sách.'], ['Ký hợp đồng', 'Thống nhất điều khoản, thời hạn và quyền lợi.'], ['Triển khai', 'Nhận hàng, đào tạo và bắt đầu kinh doanh.']]
+      ${[['Đăng ký', 'Gửi thông tin qua form bên dưới.'], ['Tư vấn', 'Phinfit liên hệ, tìm hiểu mô hình và gửi chính sách.'], ['Ký hợp đồng', 'Thống nhất điều khoản, thời hạn và quyền lợi.'], ['Triển khai', 'Nhận hàng, đào tạo và bắt đầu kinh doanh.']]
         .map((x, i) => `<li class="reveal"><span class="n">${i + 1}</span><b>${x[0]}</b><span class="muted">${x[1]}</span></li>`).join('')}
     </ol>
   </div>
@@ -808,7 +788,7 @@ function partnerPage() {
   <div class="wrap split" style="align-items:start">
     <div>
       <span class="eyebrow">Đăng ký đối tác</span>
-      <h2 class="h2">Trao đổi cùng đội ngũ the.Meal</h2>
+      <h2 class="h2">Trao đổi cùng đội ngũ Phinfit</h2>
       <p class="lead">Để lại thông tin, chúng tôi sẽ liên hệ trong giờ làm việc để tư vấn mô hình hợp tác phù hợp.</p>
       <ul class="info-list" style="margin-top:24px">
         <li><span class="ic">${icon('phone')}</span><div><small>Hotline hợp tác</small><a href="tel:${C.hotlineRaw}">${C.hotline}</a></div></li>
@@ -833,7 +813,7 @@ function partnerPage() {
     </form>
   </div>
 </section>`;
-  return layout({ title: 'Hợp tác đại lý & đối tác', path: '/hop-tac', body, desc: 'Trở thành đối tác phân phối the.Meal: giải pháp sức khoẻ trọn gói thiết bị + app + khoá học cho nhà phân phối, phòng gym/yoga, nhà thuốc, cửa hàng healthy, chuyên gia dinh dưỡng.' });
+  return layout({ title: 'Hợp tác đại lý & đối tác', path: '/hop-tac', body, desc: 'Trở thành đối tác phân phối Phinfit: giải pháp sức khoẻ trọn gói thiết bị + app + khoá học cho nhà phân phối, phòng gym/yoga, nhà thuốc, cửa hàng healthy, chuyên gia dinh dưỡng.' });
 }
 
 const POLICIES = [
@@ -844,13 +824,13 @@ const POLICIES = [
   { slug: 'bao-mat', title: 'Chính sách bảo mật' }
 ];
 const POLICY_BODY = {
-  'thanh-toan': `<p>the.Meal hỗ trợ hai hình thức thanh toán:</p><ul><li><b>Thanh toán khi nhận hàng (COD):</b> bạn kiểm tra hàng và thanh toán cho nhân viên giao hàng.</li><li><b>Chuyển khoản ngân hàng:</b> thông tin tài khoản và mã QR hiển thị ngay sau khi đặt hàng. Vui lòng ghi đúng mã đơn trong nội dung chuyển khoản.</li></ul>`,
-  'bao-mat': `<p>the.Meal chỉ thu thập thông tin cần thiết để xử lý đơn hàng (họ tên, số điện thoại, địa chỉ, email nếu có) và không chia sẻ cho bên thứ ba ngoài đơn vị vận chuyển.</p><p>Dữ liệu sức khoẻ trên ứng dụng the Meal được quản lý theo điều khoản riêng của ứng dụng.</p>`
+  'thanh-toan': `<p>Phinfit hỗ trợ hai hình thức thanh toán:</p><ul><li><b>Thanh toán khi nhận hàng (COD):</b> bạn kiểm tra hàng và thanh toán cho nhân viên giao hàng.</li><li><b>Chuyển khoản ngân hàng:</b> thông tin tài khoản và mã QR hiển thị ngay sau khi đặt hàng. Vui lòng ghi đúng mã đơn trong nội dung chuyển khoản.</li></ul>`,
+  'bao-mat': `<p>Phinfit chỉ thu thập thông tin cần thiết để xử lý đơn hàng (họ tên, số điện thoại, địa chỉ, email nếu có) và không chia sẻ cho bên thứ ba ngoài đơn vị vận chuyển.</p><p>Dữ liệu sức khoẻ trên ứng dụng the Meal được quản lý theo điều khoản riêng của ứng dụng.</p>`
 };
 function policyPage(slug) {
   const p = POLICIES.find(x => x.slug === slug);
   if (!p) return null;
-  const content = POLICY_BODY[slug] || `<p>${todo('Nội dung chính sách đang chờ the.Meal cung cấp')}</p><p>Trong thời gian chờ, vui lòng liên hệ hotline <a href="tel:${C.hotlineRaw}">${C.hotline}</a> để được hỗ trợ.</p>`;
+  const content = POLICY_BODY[slug] || `<p>${todo('Nội dung chính sách đang chờ Phinfit cung cấp')}</p><p>Trong thời gian chờ, vui lòng liên hệ hotline <a href="tel:${C.hotlineRaw}">${C.hotline}</a> để được hỗ trợ.</p>`;
   const body = `<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="${u('/')}">Trang chủ</a></li><li aria-current="page">${p.title}</li></ol></nav>
   <article class="prose"><h1 class="h1">${p.title}</h1>${content}</article></div>`;
   return layout({ title: p.title, path: `/chinh-sach/${slug}`, body });

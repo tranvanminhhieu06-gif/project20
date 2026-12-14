@@ -1,4 +1,4 @@
-/* the.Meal storefront — client script (no dependencies) */
+/* Phinfit storefront — client script (no dependencies) */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -192,7 +192,7 @@
     var c = load();
     if (!c.length) {
       cartRoot.className = '';
-      cartRoot.innerHTML = '<div class="empty" style="margin-bottom:96px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><h2 class="h3">Giỏ hàng của bạn đang trống</h2><p class="muted">Khám phá nhẫn và cân thông minh the.Meal để bắt đầu sống khoẻ mỗi ngày.</p><a class="btn btn-primary" href="' + u('/san-pham') + '">Xem sản phẩm</a></div>';
+      cartRoot.innerHTML = '<div class="empty" style="margin-bottom:96px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><h2 class="h3">Giỏ hàng của bạn đang trống</h2><p class="muted">Khám phá nhẫn và cân thông minh Phinfit để bắt đầu sống khoẻ mỗi ngày.</p><a class="btn btn-primary" href="' + u('/san-pham') + '">Xem sản phẩm</a></div>';
       return;
     }
     cartRoot.className = 'cart-layout';
@@ -340,7 +340,7 @@
 
       if (location.hostname.indexOf('github.io') !== -1) {
         setTimeout(function () {
-          cf.innerHTML = '<div class="success" style="padding:24px 0"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><h2 class="h3">Đã nhận thông tin của bạn!</h2><p class="muted">Đội ngũ the.Meal sẽ liên hệ lại trong giờ làm việc.</p></div>';
+          cf.innerHTML = '<div class="success" style="padding:24px 0"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><h2 class="h3">Đã nhận thông tin của bạn!</h2><p class="muted">Đội ngũ Phinfit sẽ liên hệ lại trong giờ làm việc.</p></div>';
         }, 500);
         return;
       }
@@ -348,7 +348,7 @@
       fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) {
           if (r.ok || r.status === 404) {
-            cf.innerHTML = '<div class="success" style="padding:24px 0"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><h2 class="h3">Đã nhận thông tin của bạn!</h2><p class="muted">Đội ngũ the.Meal sẽ liên hệ lại trong giờ làm việc.</p></div>';
+            cf.innerHTML = '<div class="success" style="padding:24px 0"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><h2 class="h3">Đã nhận thông tin của bạn!</h2><p class="muted">Đội ngũ Phinfit sẽ liên hệ lại trong giờ làm việc.</p></div>';
             return;
           }
           throw 0;
@@ -370,7 +370,7 @@
           '<div class="stepper" style="justify-content:center" aria-label="Tiến trình đặt hàng"><span class="done"><i>✓</i>Giỏ hàng</span><span class="sep"></span><span class="done"><i>✓</i>Thông tin</span><span class="sep"></span><span class="on"><i>3</i>Hoàn tất</span></div>' +
           '<div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>' +
           '<h1 class="h1">Cảm ơn ' + (last.customer ? last.customer.name : 'bạn') + ', đơn hàng đã được ghi nhận!</h1>' +
-          '<p class="lead" style="margin-inline:auto">Mã đơn <b>' + last.code + '</b>. Nhân viên the.Meal sẽ gọi <b>' + (last.customer ? last.customer.phone : '') + '</b> để xác nhận trong giờ làm việc.</p>' +
+          '<p class="lead" style="margin-inline:auto">Mã đơn <b>' + last.code + '</b>. Nhân viên Phinfit sẽ gọi <b>' + (last.customer ? last.customer.phone : '') + '</b> để xác nhận trong giờ làm việc.</p>' +
           '<div class="order-box"><h2 class="h3">Chi tiết đơn hàng</h2>' + itemsHtml +
           '<div class="sum-row total"><span>Tổng cộng</span><span>' + vnd(last.total) + '</span></div>' +
           '<p class="hint">Thanh toán: ' + (last.payment === 'bank' ? 'Chuyển khoản ngân hàng' : 'Thanh toán khi nhận hàng (COD)') + '</p></div>' +

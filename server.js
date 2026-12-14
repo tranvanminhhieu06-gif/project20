@@ -1,4 +1,4 @@
-// the.Meal storefront — Node.js + Express
+// Phinfit storefront — Node.js + Express
 const express = require('express');
 const path = require('path');
 const fs = require('fs');
@@ -150,7 +150,7 @@ function adminAuth(req, res, next) {
   if (!user || !pass) return res.status(503).type('text').send('Trang quản trị chưa bật. Đặt ADMIN_USER và ADMIN_PASS trong biến môi trường.');
   const [u, p] = Buffer.from((req.headers.authorization || '').replace(/^Basic /, ''), 'base64').toString().split(':');
   const ok = u && p && crypto.timingSafeEqual(Buffer.from(crypto.createHash('sha256').update(u + ':' + p).digest()), Buffer.from(crypto.createHash('sha256').update(user + ':' + pass).digest()));
-  if (!ok) return res.set('WWW-Authenticate', 'Basic realm="the.Meal admin"').status(401).send('Cần đăng nhập');
+  if (!ok) return res.set('WWW-Authenticate', 'Basic realm="Phinfit admin"').status(401).send('Cần đăng nhập');
   next();
 }
 app.get('/admin', adminAuth, (req, res) => html(res, views.adminPage(readJson(ORDERS), readJson(CONTACTS))));
@@ -170,4 +170,4 @@ app.get('/admin/orders.csv', adminAuth, (req, res) => {
 app.use((req, res) => html(res, views.notFound(), 404));
 app.use((err, req, res, next) => { console.error(err); res.status(500).type('html').send(views.notFound('Có lỗi xảy ra', 'Hệ thống đang gặp sự cố, vui lòng thử lại hoặc gọi hotline 0338 725 103.')); });
 
-app.listen(PORT, '0.0.0.0', () => console.log(`the.Meal đang chạy tại http://localhost:${PORT}`));
+app.listen(PORT, '0.0.0.0', () => console.log(`Phinfit đang chạy tại http://localhost:${PORT}`));

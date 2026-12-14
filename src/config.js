@@ -3,10 +3,10 @@
 const env = process.env;
 
 module.exports = {
-  siteName: 'the.Meal',
+  siteName: 'Phinfit',
   siteUrl: env.SITE_URL || 'https://themeal.vn',
   company: {
-    name: 'Công ty Cổ phần the Meal VN',
+    name: 'Công ty TNHH Martech M&T Group',
     taxCode: env.TAX_CODE || '',                       // TODO: Mã số thuế
     address: 'Lô 12 DV09 KĐT Tây Nam Linh Đàm, phường Hoàng Liệt, Hà Nội',
     hotline: '0338 725 103',
@@ -25,6 +25,9 @@ module.exports = {
       { icon: 'threads', label: 'Threads the Meal', url: 'https://www.threads.com/@themeal.vietnam' }
     ],
     communities: [
+      { icon: 'users', label: 'Nhóm Facebook Phinfit', note: 'Nhóm Facebook', url: 'https://www.facebook.com/groups/phinfit', phinfit: true },
+      { icon: 'users', label: 'Nhóm Zalo Phinfit', note: 'Nhóm Zalo', url: 'https://zalo.me/g/xbgvrzoosauyjgumkjsb', phinfit: true },
+      { icon: 'users', label: 'Nhóm cộng sự Phinfit', note: 'Nhóm Zalo', url: 'https://zalo.me/g/jv0t7lhiedz9nujpyvef', phinfit: true },
       { icon: 'users', label: 'The Meal Wellness - Ăn Khỏe, Sống Đẹp', note: 'Nhóm Facebook', url: 'https://www.facebook.com/groups/themeal.vn' },
       { icon: 'users', label: 'SUY THẬN ĂN GÌ ?', note: 'Nhóm Facebook', url: 'https://www.facebook.com/groups/suythanangi' },
       { icon: 'tiktok', label: 'Ăn không nhầm', note: 'TikTok', url: 'https://www.tiktok.com/@ankhongnham' },
