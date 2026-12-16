@@ -106,7 +106,7 @@ function footer() {
       <div>
         <h3>Sản phẩm</h3>
         <ul>${products.map(p => `<li><a href="${u('/san-pham/' + p.slug)}">${p.name}</a></li>`).join('')}
-        <li><a href="${u('/#chon-size')}">Hướng dẫn chọn size</a></li><li><a href="${u('/hop-tac')}">Hợp tác đại lý</a></li></ul>
+        <li><a href="${u('/san-pham/meal-ring-active#tab-size')}">Hướng dẫn chọn size</a></li><li><a href="${u('/hop-tac')}">Hợp tác đại lý</a></li></ul>
       </div>
       <div>
         <h3>Chính sách</h3>
@@ -216,7 +216,7 @@ function certs() {
 const FAQS = [
   ['Meal Ring Active và Active Pro khác nhau thế nào?', 'Cả hai cùng đo nhịp tim, SpO₂, giấc ngủ, HRV, nhiệt độ cơ thể và vận động 24/7. Active Pro làm từ hợp kim titan, dùng chip Nordic nRF54L15 cùng cảm biến GOODiX + 6 trục, và được AI phân tích toàn diện hơn: khuyến nghị dinh dưỡng, lối sống và cảnh báo sớm khi có dấu hiệu bất thường.'],
   ['Nhẫn có chống nước không? Pin dùng được bao lâu?', 'Cả hai phiên bản đạt chuẩn chống nước 5ATM (~50m), có thể đeo khi rửa tay, tắm hay đi mưa. Mỗi lần sạc dùng được khoảng 5–7 ngày tuỳ tần suất đo.'],
-  ['Làm sao để chọn đúng size nhẫn?', `Nhẫn có size 7 đến 12. Bạn có thể tự đo chu vi ngón tay bằng một dải giấy và đối chiếu bảng quy đổi ở mục <a href="${u('/#chon-size')}">Hướng dẫn chọn size</a>, hoặc gọi hotline để được tư vấn.`],
+  ['Làm sao để chọn đúng size nhẫn?', `Nhẫn có size 7 đến 12. Bạn có thể tự đo chu vi ngón tay bằng một dải giấy và đối chiếu bảng quy đổi ở mục <a href="${u('/san-pham/meal-ring-active#tab-size')}">Hướng dẫn chọn size</a>, hoặc gọi hotline để được tư vấn.`],
   ['Thiết bị dùng với ứng dụng nào?', 'Nhẫn Meal Ring và cân Meal Fit Insight đồng bộ qua Bluetooth với ứng dụng the Meal trên Android và iOS. Mọi chỉ số được gom về một nơi, AI chấm điểm và gợi ý hành động mỗi ngày.'],
   ['Cả gia đình có dùng chung cân Meal Fit Insight được không?', 'Được. Cân tự bật và nhận diện người dùng, hỗ trợ nhiều thành viên. Tải trọng tối đa 180kg.'],
   ['Kết quả đo có thay thế được thiết bị y tế không?', 'Không. Sản phẩm giúp bạn theo dõi xu hướng sức khoẻ; mọi gợi ý từ AI chỉ mang tính tham khảo, không thay thế tư vấn dinh dưỡng hoặc chẩn đoán y khoa.'],
@@ -256,22 +256,6 @@ function home() {
   </div>
 </section>
 
-<section class="section section--white" id="van-de">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow">Dành cho người bận rộn</span>
-      <h2 class="h2">Muốn sống khoẻ chủ động, <span class="hl">nhưng không có thời gian?</span></h2>
-      <p class="lead">Eat clean, tập gym, yoga, chạy bộ… bạn đã cố gắng. Phinfit giúp mọi nỗ lực đó được đo lường, được đồng hành và có cơ sở khoa học.</p>
-    </div>
-    <div class="grid g-3">
-      ${[['hourglass', 'Không có thời gian theo dõi cơ thể', 'Lịch làm việc kín, khó ghi chép giấc ngủ, vận động, cân nặng mỗi ngày.', 'Nhẫn đo tự động 24/7, cân đọc 40+ chỉ số trong một bước — mọi thứ tự đồng bộ về app, không cần nhập tay.'],
-         ['repeat', 'Thử nhiều cách nhưng dễ bỏ cuộc', 'Thiếu người đồng hành nên khó duy trì thói quen lâu dài.', 'App the Meal gợi ý micro-habit mỗi tuần, đo lại kết quả và cập nhật Điểm Sức Khoẻ để bạn thấy mình tiến bộ.'],
-         ['book', 'Thiếu kiến thức khoa học', 'Thông tin trên mạng nhiều nhưng khó biết điều gì đúng với cơ thể mình.', 'AI diễn giải chỉ số thành lời khuyên dễ hiểu, cùng kho kiến thức dinh dưỡng & thể chất từ cộng đồng the Meal.']]
-        .map(c => `<article class="pain reveal"><span class="pain-ic">${icon(c[0])}</span><h3>${c[1]}</h3><p class="muted">${c[2]}</p><div class="fix">${icon('checkCircle')}<span>${c[3]}</span></div></article>`).join('')}
-    </div>
-  </div>
-</section>
-
 <section class="section" id="tru-cot">
   <div class="wrap">
     <div class="sec-head center">
@@ -287,40 +271,6 @@ function home() {
         .map(([t, w, h], i) => `<div class="pillar" tabindex="0"><p>${t}</p><img src="${u('/img/pillar-' + (i + 1) + '.jpg')}" alt="" width="${w}" height="${h}" loading="lazy"></div>`).join('')}
     </div>
   </div>
-</section>
-
-<section class="section section--white" id="chi-so">
-  <div class="wrap split">
-    <div>
-      <span class="eyebrow">Meal Ring theo dõi 24/7</span>
-      <h2 class="h2">6 chỉ số quan trọng, <span class="hl">đo tự động không bỏ sót.</span></h2>
-      <p class="lead">Chỉ cần đeo nhẫn — Meal Ring ghi nhận liên tục cả ngày lẫn đêm và đồng bộ về app, không cần nhập tay.</p>
-      <div class="grid g-2" style="gap:14px;margin-top:28px">
-        ${P.metrics.map((m, i) => `<div class="metric reveal"><span class="num">0${i + 1}</span><div><h3>${m[0]}</h3><p>${m[1]}</p></div></div>`).join('')}
-      </div>
-    </div>
-    <div class="split-media reveal" style="max-width:420px;justify-self:center;border-radius:32px">
-      <video src="${u('/img/ring-measure.mp4')}" poster="${u('/img/ring-measure-poster.jpg')}" autoplay muted loop playsinline preload="metadata" aria-label="Video nhẫn Meal Ring đang đo trên ngón tay" style="width:100%;aspect-ratio:9/16;object-fit:cover"></video>
-    </div>
-  </div>
-</section>
-
-<section class="section section--white" id="kien-thuc">
-  <div class="wrap split">
-    <div>
-      <span class="eyebrow">Thiết bị + App + Kiến thức</span>
-      <h2 class="h2">Không chỉ đo — <span class="hl">hiểu và làm đúng.</span></h2>
-      <p class="lead">Nâng cao kiến thức dinh dưỡng và thể chất cùng các kênh nội dung và cộng đồng của the Meal: video, sách, mẹo ăn uống và nhóm thảo luận cùng hàng nghìn người cùng mục tiêu.</p>
-      <a class="btn btn-primary" href="${C.socials[2].url}" target="_blank" rel="noopener">${icon('youtube')} Xem kênh YouTube the Meal</a>
-    </div>
-    <ul class="channels">
-      ${[...C.socials.filter(x => x.icon === 'youtube'), ...C.communities].map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="ic">${icon(x.icon)}</span><span><b>${esc(x.label)}</b><small>${esc(x.note || 'YouTube')}</small></span>${icon('arrow')}</a></li>`).join('')}
-    </ul>
-  </div>
-</section>
-
-<section class="section section--white" id="chon-size">
-  <div class="wrap">${sizeGuide()}</div>
 </section>
 
 <section class="section" id="thanh-tuu">
@@ -343,45 +293,8 @@ function home() {
   </div>
 </section>
 
-<section class="section section--white" id="danh-gia">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow">Khách hàng nói gì</span>
-      <h2 class="h2">Đánh giá từ người dùng thật</h2>
-    </div>
-    <div class="empty">
-      ${icon('star')}
-      <h3 class="h3">Đánh giá đang được cập nhật</h3>
-      <p class="muted">Chúng tôi chỉ đăng phản hồi thật từ khách hàng đã mua. ${DEV ? todo('Gửi đánh giá + ảnh khách hàng để hiển thị tại đây') : ''}</p>
-    </div>
-  </div>
-</section>
-
-<section class="section section--navy on-dark" id="doi-tac">
-  <div class="wrap split">
-    <div>
-      <span class="eyebrow">Dành cho doanh nghiệp &amp; đối tác</span>
-      <h2 class="h2">Mở rộng danh mục kinh doanh với <span class="hl">giải pháp sức khoẻ trọn gói.</span></h2>
-      <p class="lead">Thiết bị + App + Khoá học đồng bộ trong một hệ sinh thái — dành cho nhà phân phối, phòng tập Gym/Yoga, nhà thuốc, cửa hàng healthy và chuyên gia dinh dưỡng có cộng đồng riêng.</p>
-      <div class="hero-ctas"><a class="btn btn-primary" href="${u('/hop-tac')}">Đăng ký làm đối tác ${icon('arrow')}</a><a class="link" href="${u('/hop-tac#chinh-sach')}">Xem quyền lợi</a></div>
-    </div>
-    <ul class="p-specs partner-chips">${PARTNER_TYPES.map(t => `<li>${icon(t[0])}${t[1]}</li>`).join('')}</ul>
-  </div>
-</section>
-
-<section class="section" id="faq">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow">Câu hỏi thường gặp</span>
-      <h2 class="h2">Bạn còn băn khoăn?</h2>
-    </div>
-    ${faq()}
-  </div>
-</section>
-
 `;
-  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQS.map(f => ({ '@type': 'Question', name: f[0], acceptedAnswer: { '@type': 'Answer', text: f[1].replace(/<[^>]+>/g, '') } })) };
-  return layout({ path: '/', body, jsonld: [faqLd, ...products.map(productLd)] });
+  return layout({ path: '/', body, jsonld: [...products.map(productLd)] });
 }
 
 function productLd(p) {
