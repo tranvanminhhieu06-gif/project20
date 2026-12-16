@@ -270,15 +270,10 @@ function home() {
       lead: 'Hợp kim titan 3g, chip Nordic nRF54L15 và AI the Meal phân tích toàn diện — khuyến nghị dinh dưỡng, lối sống mỗi ngày.',
       note: 'Bản titan · Size 7–12',
       chips: [['cf-1', 'sparkles', 'AI hỗ trợ', 'Gợi ý cá nhân hoá'], ['cf-2', 'activity', 'HRV', 'Cân bằng căng thẳng'], ['cf-3', 'thermometer', 'Thân nhiệt', 'Theo dõi xu hướng']] })}
-    ${slide(S, 'mint', { eyebrow: 'Meal Fit Insight · Cân thông minh',
-      title: 'Một bước lên cân, <span class="hl">đọc vị 40+ chỉ số.</span>',
-      lead: '8 điện cực công nghệ BIA đo mỡ nội tạng, cơ bắp, nước, tuổi sinh học… và đồng bộ tức thì với app the Meal.',
-      note: 'Tải tối đa 180kg · Cả gia đình',
-      chips: [['cf-1', 'gauge', '40+ chỉ số', 'Thành phần cơ thể'], ['cf-2', 'users', 'Nhiều thành viên', 'Tự nhận diện'], ['cf-3', 'bluetooth', 'Bluetooth 5.0', 'Đồng bộ tức thì']] })}
   </div>
   <div class="hero-ctrl">
     <button class="pause-btn" id="heroPause" aria-label="Tạm dừng trình chiếu">${icon('pause')}</button>
-    ${[A, P, S].map((p, i) => `<button class="dot" data-go="${i}" aria-label="Xem ${esc(p.name)}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}
+    ${[A, P].map((p, i) => `<button class="dot" data-go="${i}" aria-label="Xem ${esc(p.name)}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}
   </div>
 </section>
 
