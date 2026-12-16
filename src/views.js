@@ -231,52 +231,8 @@ function faq() {
 /* Pages                                                               */
 /* ------------------------------------------------------------------ */
 function home() {
-  const A = bySlug['meal-ring-active'], P = bySlug['meal-ring-active-pro'], S = bySlug['meal-fit-insight'];
-  const chip = (cls, ic, b, s) => `<div class="chip-float ${cls}" aria-hidden="true"><span class="ic">${icon(ic)}</span><span><b>${b}</b><small>${s}</small></span></div>`;
-  const slide = (p, theme, { eyebrow, title, lead, chips, h = 'h2', note }) => `
-  <div class="slide slide--${theme}${theme === 'navy' ? ' on-dark' : ''}" role="group" aria-roledescription="slide" aria-label="${esc(p.name)}" data-theme="${theme}">
-    <div class="wrap">
-      <div>
-        <span class="eyebrow">${eyebrow}</span>
-        <${h} class="h-display">${title}</${h}>
-        <p class="lead">${lead}</p>
-        <div class="price-row"><span class="price">${vnd(p.price)}</span><span class="price-note">${note}</span></div>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="${u('/san-pham/' + p.slug)}">Mua ${esc(p.name)} ${icon('arrow')}</a>
-          <a class="link" href="${u('/san-pham/' + p.slug)}#thong-tin">Xem thông số</a>
-        </div>
-        <div class="trust-mini">
-          <span>${icon('shield')} CE · FCC · RoHS</span><span>${icon('package')} Thanh toán COD</span><span>${icon('phone')} Tư vấn ${C.hotline}</span>
-        </div>
-      </div>
-      <div class="visual">
-        <span class="ring-dash" aria-hidden="true"></span>
-        <div class="orb"><img src="${u(p.image)}" alt="${esc(p.gallery[0].alt)}" width="720" height="720"${h === 'h1' ? ' fetchpriority="high"' : ' loading="lazy"'}></div>
-        ${chips.map(c => chip(...c)).join('')}
-      </div>
-    </div>
-  </div>`;
-
+  const P = bySlug['meal-ring-active-pro'];
   const body = `
-<section class="hero" aria-roledescription="carousel" aria-label="Banner nổi bật" id="hero">
-  <div class="slides" id="slides" aria-live="off">
-    ${slide(A, 'cream', { h: 'h1', eyebrow: 'Meal Ring Active · Nhẫn thông minh',
-      title: 'Hiểu cơ thể mình, <span class="hl">ngay trên ngón tay.</span>',
-      lead: 'Đo nhịp tim, SpO₂, giấc ngủ, HRV và thân nhiệt liên tục 24/7 — nặng chỉ 2.7g, chống nước 5ATM, pin 5–7 ngày.',
-      note: 'Size 7–12 · Đen / Bạc',
-      chips: [['cf-1', 'heart', 'Nhịp tim', 'Liên tục 24/7'], ['cf-2', 'moon', 'Giấc ngủ', 'Chấm điểm mỗi đêm'], ['cf-3', 'droplet', 'SpO₂', 'Oxy trong máu']] })}
-    ${slide(P, 'navy', { eyebrow: 'Meal Ring Active Pro · Cao cấp',
-      title: 'Theo dõi sâu hơn. <span class="hl">Cảnh báo sớm hơn.</span>',
-      lead: 'Hợp kim titan 3g, chip Nordic nRF54L15 và AI the Meal phân tích toàn diện — khuyến nghị dinh dưỡng, lối sống mỗi ngày.',
-      note: 'Bản titan · Size 7–12',
-      chips: [['cf-1', 'sparkles', 'AI hỗ trợ', 'Gợi ý cá nhân hoá'], ['cf-2', 'activity', 'HRV', 'Cân bằng căng thẳng'], ['cf-3', 'thermometer', 'Thân nhiệt', 'Theo dõi xu hướng']] })}
-  </div>
-  <div class="hero-ctrl">
-    <button class="pause-btn" id="heroPause" aria-label="Tạm dừng trình chiếu">${icon('pause')}</button>
-    ${[A, P].map((p, i) => `<button class="dot" data-go="${i}" aria-label="Xem ${esc(p.name)}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}
-  </div>
-</section>
-
 <div class="trust-strip"><div class="wrap">
   <div class="ts"><span class="ic">${icon('shield')}</span><span><b>Chứng nhận quốc tế</b>CE-RED · FCC · RoHS</span></div>
   <div class="ts"><span class="ic">${icon('sparkles')}</span><span><b>AI the Meal</b>Gợi ý cá nhân hoá mỗi ngày</span></div>
@@ -288,7 +244,7 @@ function home() {
   <div class="wrap">
     <div class="sec-head center">
       <span class="eyebrow">Tính đến 15/11/2026</span>
-      <h2 class="h2">Đối tác <span class="hl">của Phinfit</span></h2>
+      <h1 class="h2">Đối tác <span class="hl">của Phinfit</span></h1>
     </div>
   </div>
   <div class="marquee">
