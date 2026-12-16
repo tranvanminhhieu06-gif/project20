@@ -39,7 +39,7 @@ function layout({ title, desc, path = '/', body, jsonld = [], ogImage = '/img/ca
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
-<meta name="description" content="${esc(desc || 'Phinfit — hệ sinh thái thiết bị chăm sóc sức khoẻ cho người Việt: nhẫn thông minh Meal Ring Active, Active Pro và cân thông minh Meal Fit Insight. Đồng bộ app the Meal, AI gợi ý cá nhân hoá.')}">
+<meta name="description" content="${esc(desc || 'Phinfit — phong cách sống chủ động, lành mạnh. Cộng đồng kết nối những người cùng trí hướng, chăm sóc toàn diện thể chất, tinh thần và các mối quan hệ.')}">
 ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="canonical" href="${esc(url)}">
 <meta property="og:type" content="website"><meta property="og:locale" content="vi_VN">
