@@ -368,34 +368,6 @@ function home() {
   </div>
 </section>
 
-<section class="section" id="so-sanh">
-  <div class="wrap">
-    <div class="sec-head center">
-      <span class="eyebrow">So sánh nhanh</span>
-      <h2 class="h2">Active hay Active Pro?</h2>
-      <p class="lead">Cùng đo đầy đủ 6 chỉ số 24/7. Khác biệt nằm ở chất liệu, chip cảm biến và độ sâu phân tích của AI.</p>
-    </div>
-    ${compareTable()}
-  </div>
-</section>
-
-<section class="section section--mint" id="can-thong-minh">
-  <div class="wrap split rev">
-    <div class="split-media reveal"><img src="${u('/img/scale-stand.webp')}" alt="Người dùng đứng trên cân Meal Fit Insight" width="1000" height="1000" loading="lazy"></div>
-    <div>
-      <span class="eyebrow">Meal Fit Insight · Cân thông minh</span>
-      <h2 class="h2">Thành phần cơ thể, <span class="hl">chính xác &amp; khoa học.</span></h2>
-      <p class="lead">${esc(S.summary)}</p>
-      <ul class="check-list">${S.benefits.map(b => `<li>${icon('checkCircle')}<span>${esc(b)}</span></li>`).join('')}</ul>
-      <div class="price-row" style="margin-bottom:20px"><span class="price">${vnd(S.price)}</span><span class="price-note">Model CF586 · Màu đen</span></div>
-      <div class="hero-ctas">
-        <button class="btn btn-primary" data-quick-add="${S.id}" data-color="den">${icon('cart')} Thêm vào giỏ</button>
-        <a class="link" href="${u('/san-pham/' + S.slug)}">Xem chi tiết ${icon('arrow')}</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section section--white" id="chon-size">
   <div class="wrap">${sizeGuide()}</div>
 </section>
