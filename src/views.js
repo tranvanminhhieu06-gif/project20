@@ -22,7 +22,7 @@ const C = cfg.company;
 /* Layout                                                              */
 /* ------------------------------------------------------------------ */
 function layout({ title, desc, path = '/', body, jsonld = [], ogImage = '/img/card-pro.webp', bodyClass = '', noindex = false }) {
-  const fullTitle = title ? `${title} | Phinfit` : 'Phinfit — Nhẫn & cân thông minh chăm sóc sức khoẻ';
+  const fullTitle = title ? `${title} | Phinfit` : 'Phinfit';
   const url = cfg.siteUrl + (BASE ? BASE + path : path);
   const navItems = [
     [u('/'), 'Trang chủ'], [u('/san-pham'), 'Sản phẩm'],
