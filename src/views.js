@@ -232,7 +232,22 @@ function faq() {
 /* ------------------------------------------------------------------ */
 function home() {
   const P = bySlug['meal-ring-active-pro'];
+  const bn = [
+    ['/img/banner-1.jpg', 720, 285, 'Phinfit - Phong cách sống chủ động, lành mạnh: gia đình chơi cầu lông, tập thể dục và ăn uống lành mạnh'],
+    ['/img/banner-2.jpg', 1280, 719, 'Phinfit - Phong cách sống chủ động - lành mạnh'],
+    ['/img/banner-3.jpg', 1280, 719, 'Tầm nhìn - Sứ mệnh: mỗi không gian, sự kiện đều được thiết kế để chạm đến sức khoẻ toàn diện của mỗi người']
+  ];
   const body = `
+<section class="hero hero--banner" id="hero" aria-roledescription="carousel" aria-label="Banner Phinfit">
+  <div class="slides" id="slides" aria-live="off">
+    ${bn.map((b, i) => `<div class="slide slide--img" role="group" aria-roledescription="slide" aria-label="Banner ${i + 1}" data-theme="cream"><img src="${u(b[0])}" alt="${esc(b[3])}" width="${b[1]}" height="${b[2]}"${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></div>`).join('')}
+  </div>
+  <div class="hero-ctrl">
+    <button class="pause-btn" id="heroPause" aria-label="Tạm dừng trình chiếu">${icon('pause')}</button>
+    ${bn.map((b, i) => `<button class="dot" data-go="${i}" aria-label="Xem banner ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}
+  </div>
+</section>
+
 <div class="trust-strip"><div class="wrap">
   <div class="ts"><span class="ic">${icon('shield')}</span><span><b>Chứng nhận quốc tế</b>CE-RED · FCC · RoHS</span></div>
   <div class="ts"><span class="ic">${icon('sparkles')}</span><span><b>AI the Meal</b>Gợi ý cá nhân hoá mỗi ngày</span></div>

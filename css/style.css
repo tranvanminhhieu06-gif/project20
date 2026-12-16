@@ -533,3 +533,9 @@ p{margin:0 0 1em}
 .awards img{width:100%;height:auto;border:2px solid var(--navy);border-radius:20px;background:#fff}
 .awards .award-fb{grid-column:3}
 @media (max-width:720px){.awards{grid-template-columns:1fr 1fr}.awards ul,.awards .award-fb,.awards .award-zoom{grid-column:1/-1}}
+
+/* Banner ảnh Phinfit */
+.hero--banner .slide{min-height:0;padding:0;background:#fff;aspect-ratio:16/9}
+.slide--img img{display:block;width:100%;height:100%;object-fit:contain}
+.hero--banner .hero-ctrl{bottom:10px;left:50%;right:auto;width:auto;transform:translateX(-50%);padding:0 8px;border-radius:999px;background:rgba(255,255,255,.8);backdrop-filter:blur(4px)}
+@media(min-width:701px){.hero--banner .slide{aspect-ratio:16/7;max-height:620px}.slide--img:first-child img{object-fit:cover}}
