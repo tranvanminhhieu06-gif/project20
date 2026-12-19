@@ -94,8 +94,35 @@ window.__PRODUCTS__=${JSON.stringify(products.map(p => {
 }
 
 function footer() {
+  const social = C.socials.filter((x, i, a) => a.findIndex(y => y.icon === x.icon) === i).map(x => [x.url, x.icon, x.label]);
   return `<footer class="footer">
   <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a class="logo" href="${u('/')}"><img src="${u('/img/logo-phinfit-white.png')}" alt="Phinfit" width="315" height="63"></a>
+        <p style="margin-top:14px">Hệ sinh thái chăm sóc sức khoẻ chủ động &amp; toàn diện dành cho người Việt — ăn đúng, vận động đủ, ngủ sâu và sống khoẻ mỗi ngày.</p>
+        <div class="socials">${social.map(([h, i, l]) => `<a href="${esc(h)}" target="_blank" rel="noopener" aria-label="${l}">${icon(i)}</a>`).join('')}</div>
+      </div>
+      <div>
+        <h3>Sản phẩm</h3>
+        <ul>${products.map(p => `<li><a href="${u('/san-pham/' + p.slug)}">${p.name}</a></li>`).join('')}
+        <li><a href="${u('/san-pham/meal-ring-active#tab-size')}">Hướng dẫn chọn size</a></li><li><a href="${u('/hop-tac')}">Hợp tác đại lý</a></li></ul>
+      </div>
+      <div>
+        <h3>Chính sách</h3>
+        <ul>${POLICIES.map(p => `<li><a href="${u('/chinh-sach/' + p.slug)}">${p.title}</a></li>`).join('')}</ul>
+      </div>
+      <div>
+        <h3>Liên hệ</h3>
+        <ul>
+          <li>${esc(C.name)}</li>
+          <li>${esc(C.address)}</li>
+          <li><a href="tel:${C.hotlineRaw}">Hotline: ${C.hotline}</a></li>
+          <li><a href="mailto:${C.email}">${C.email}</a></li>
+          <li>MST: ${C.taxCode ? esc(C.taxCode) : todo()}</li>
+        </ul>
+      </div>
+    </div>
     <div class="f-bottom">
       <span>© ${new Date().getFullYear()} ${esc(C.name)}. Mọi quyền được bảo lưu.</span>
       <span>Sản phẩm không phải thiết bị y tế, không thay thế chẩn đoán của bác sĩ.</span>
