@@ -288,6 +288,20 @@ function home() {
   </div>
 </section>
 
+<section class="section section--white" id="kien-thuc">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Thiết bị + App + Kiến thức</span>
+      <h2 class="h2">Không chỉ đo — <span class="hl">hiểu và làm đúng.</span></h2>
+      <p class="lead">Nâng cao kiến thức dinh dưỡng và thể chất cùng các kênh nội dung và cộng đồng của the Meal: video, sách, mẹo ăn uống và nhóm thảo luận cùng hàng nghìn người cùng mục tiêu.</p>
+      <a class="btn btn-primary" href="${C.socials[2].url}" target="_blank" rel="noopener">${icon('youtube')} Xem kênh YouTube the Meal</a>
+    </div>
+    <ul class="channels">
+      ${[...C.socials.filter(x => x.icon === 'youtube'), ...C.communities].map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="ic">${icon(x.icon)}</span><span><b>${esc(x.label)}</b><small>${esc(x.note || 'YouTube')}</small></span>${icon('arrow')}</a></li>`).join('')}
+    </ul>
+  </div>
+</section>
+
 <section class="section" id="thanh-tuu">
   <div class="wrap">
     <div class="sec-head center">
