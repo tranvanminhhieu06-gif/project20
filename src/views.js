@@ -147,7 +147,6 @@ function productCard(p, headingTag = 'h3') {
       <p class="p-tag">${esc(p.tagline)}</p>
       <ul class="p-specs">${p.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>
       <div class="p-foot">
-        <span class="price">${vnd(p.price)}</span>
         ${needsOptions
           ? `<a class="btn btn-dark" href="${u('/san-pham/' + p.slug)}#chon-tuy-chon">Chọn size ${icon('arrow')}</a>`
           : `<button class="btn btn-primary" data-quick-add="${p.id}" data-color="${p.colors[0].id}">${icon('cart')} Thêm vào giỏ</button>`}
@@ -159,7 +158,6 @@ function productCard(p, headingTag = 'h3') {
 function compareTable() {
   const a = bySlug['meal-ring-active'], b = bySlug['meal-ring-active-pro'];
   const rows = [
-    ['Giá', vnd(a.price), vnd(b.price)],
     ['Chất liệu', 'Thép không gỉ', 'Hợp kim titan'],
     ['Trọng lượng', '2.7g', '3g'],
     ['Chip / cảm biến', 'Tiêu chuẩn', 'Nordic nRF54L15 · GOODiX + 6 trục'],
