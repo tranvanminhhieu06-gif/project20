@@ -25,7 +25,7 @@ function layout({ title, desc, path = '/', body, jsonld = [], ogImage = '/img/ca
   const fullTitle = title ? `${title} | Phinfit` : 'Phinfit';
   const url = cfg.siteUrl + (BASE ? BASE + path : path);
   const navItems = [
-    [u('/'), 'Trang chủ'], [u('/san-pham'), 'Sản phẩm'],
+    [u('/'), 'Trang chủ'], [u('/san-pham'), 'Sản phẩm'], [u('/#su-kien'), 'Sự kiện'],
     [u('/hop-tac'), 'Hợp tác đại lý'], [u('/tin-tuc'), 'Tin tức'], [u('/lien-he'), 'Liên hệ']
   ];
   const orgLd = {
@@ -283,6 +283,41 @@ function home() {
          ['Kết nối cơ hội uy tín và đồng hành cùng thành viên gia tăng thu nhập trong lĩnh vực sức khỏe', 122, 110]]
         .map(([t, w, h], i) => `<div class="pillar" tabindex="0"><p>${t}</p><img src="${u('/img/pillar-' + (i + 1) + '.jpg')}" alt="" width="${w}" height="${h}" loading="lazy"></div>`).join('')}
     </div>
+  </div>
+</section>
+
+<section class="section section--white" id="ly-do">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Vì sao chọn Phinfit</span>
+      <h2 class="h2">Tại sao hàng nghìn người <span class="hl">lại lựa chọn Phinfit?</span></h2>
+    </div>
+    <div class="grid g-2">
+      ${[
+        ['users', 'Có cộng đồng đồng hành', 'Kết nối những người cùng trí hướng qua các nhóm Facebook, Zalo và sự kiện, để thói quen tốt được duy trì lâu dài.'],
+        ['heart', 'Chăm sóc toàn diện', 'Quan tâm cả thể chất, tinh thần, nội tâm và sự kết nối, không chỉ riêng cân nặng hay một chỉ số.'],
+        ['activity', 'Đo lường được tiến bộ', 'Nhẫn và cân thông minh ghi nhận giấc ngủ, vận động và chỉ số cơ thể, đồng bộ về một ứng dụng.'],
+        ['sparkles', 'Gợi ý cá nhân hoá', 'AI diễn giải chỉ số thành những việc nhỏ, dễ làm mỗi ngày, phù hợp với nhịp sống của từng người.']
+      ].map(r => `<article class="pain reveal"><span class="pain-ic">${icon(r[0])}</span><h3>${r[1]}</h3><p class="muted">${r[2]}</p></article>`).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="su-kien">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow">Sự kiện</span>
+      <h2 class="h2">Chương trình <span class="hl">của cộng đồng Phinfit</span></h2>
+      <p class="lead">Các chương trình miễn phí đã tổ chức. Lịch mới được thông báo trong nhóm cộng đồng.</p>
+    </div>
+    <div class="grid g-3">
+      ${[
+        ['Dinh dưỡng', 'Dinh dưỡng thực hành', 'Thứ Ba, 13/10/2026 · 3 giờ', 'Tự lên thực đơn theo mục tiêu tăng cơ, giảm mỡ; thực hành chuẩn bị bữa ăn lành mạnh trong 15 phút.'],
+        ['Vận động', 'Pilates cơ bản', 'Thứ Hai, 19/10/2026 · 2 giờ', 'Tăng sức mạnh vùng core, cải thiện tư thế và giảm đau lưng cho dân văn phòng.'],
+        ['Tổng quát', 'Chăm sóc hệ tiêu hoá', 'Thứ Sáu, 30/10/2026 · 1,5 giờ', 'Khám phá nền tảng của sức khoẻ toàn diện.']
+      ].map(e => `<article class="pain reveal"><span class="eyebrow">${e[0]} · Đã diễn ra</span><h3>${e[1]}</h3><p><b>${e[2]}</b></p><p class="muted">${e[3]}</p></article>`).join('')}
+    </div>
+    <div class="hero-ctas" style="justify-content:center;margin-top:28px"><a class="btn btn-primary" href="https://www.facebook.com/groups/phinfit" target="_blank" rel="noopener">${icon('users')} Theo dõi lịch sự kiện mới</a></div>
   </div>
 </section>
 
