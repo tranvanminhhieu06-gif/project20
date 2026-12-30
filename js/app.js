@@ -321,7 +321,7 @@
           btn.disabled = false; btn.innerHTML = label;
         })
         .catch(function () {
-          alertEl.textContent = 'Không gửi được đơn do mất kết nối. Thông tin của bạn vẫn còn — vui lòng thử lại hoặc gọi 0338 725 103.'; alertEl.classList.add('show');
+          alertEl.textContent = 'Không gửi được đơn do mất kết nối. Thông tin của bạn vẫn còn — vui lòng thử lại hoặc gọi 037 222 3054.'; alertEl.classList.add('show');
           btn.disabled = false; btn.innerHTML = label;
         });
     });
@@ -353,7 +353,7 @@
           }
           throw 0;
         })
-        .catch(function () { alertEl.innerHTML = ICON_ALERT + ' Chưa gửi được. Vui lòng thử lại hoặc gọi 0338 725 103.'; alertEl.classList.add('show'); btn.disabled = false; btn.textContent = label; });
+        .catch(function () { alertEl.innerHTML = ICON_ALERT + ' Chưa gửi được. Vui lòng thử lại hoặc gọi 037 222 3054.'; alertEl.classList.add('show'); btn.disabled = false; btn.textContent = label; });
     });
   });
 
@@ -374,7 +374,7 @@
           '<div class="order-box"><h2 class="h3">Chi tiết đơn hàng</h2>' + itemsHtml +
           '<div class="sum-row total"><span>Tổng cộng</span><span>' + vnd(last.total) + '</span></div>' +
           '<p class="hint">Thanh toán: ' + (last.payment === 'bank' ? 'Chuyển khoản ngân hàng' : 'Thanh toán khi nhận hàng (COD)') + '</p></div>' +
-          '<div class="hero-ctas" style="justify-content:center;margin-top:28px"><a class="btn btn-primary" href="' + u('/') + '">Về trang chủ</a><a class="link" href="tel:0338725103">Cần hỗ trợ? 0338 725 103</a></div></div>';
+          '<div class="hero-ctas" style="justify-content:center;margin-top:28px"><a class="btn btn-primary" href="' + u('/') + '">Về trang chủ</a><a class="link" href="tel:0372223054">Cần hỗ trợ? 037 222 3054</a></div></div>';
       }
     } catch (e5) {}
   }

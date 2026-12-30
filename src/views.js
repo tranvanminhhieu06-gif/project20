@@ -97,6 +97,7 @@ function footer() {
   const social = C.socials.filter((x, i, a) => a.findIndex(y => y.icon === x.icon) === i).map(x => [x.url, x.icon, x.label]);
   return `<footer class="footer">
   <div class="wrap">
+    <iframe title="Bản đồ văn phòng Phinfit" src="${C.mapEmbed}" style="width:100%;height:260px;border:0;border-radius:14px;margin-bottom:40px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     <div class="f-grid">
       <div>
         <a class="logo" href="${u('/')}"><img src="${u('/img/logo-phinfit-white.png')}" alt="Phinfit" width="315" height="63"></a>
@@ -596,13 +597,12 @@ function contactPage() {
         <li><span class="ic">${icon('pin')}</span><div><small>Địa chỉ</small>${esc(C.address)}</div></li>
         <li><span class="ic">${icon('phone')}</span><div><small>Hotline</small><a href="tel:${C.hotlineRaw}">${C.hotline}</a></div></li>
         <li><span class="ic">${icon('mail')}</span><div><small>Email</small><a href="mailto:${C.email}">${C.email}</a></div></li>
-        <li><span class="ic">${icon('facebook')}</span><div><small>Fanpage</small><a href="${C.facebook}" target="_blank" rel="noopener">facebook.com/themeal.vn</a></div></li>
+        <li><span class="ic">${icon('facebook')}</span><div><small>Fanpage</small><a href="${C.facebook}" target="_blank" rel="noopener">facebook.com/phinfit</a></div></li>
         <li><span class="ic">${icon('globe')}</span><div><small>Website</small><a href="${C.websiteUrl}" target="_blank" rel="noopener">${C.website}</a></div></li>
-        <li><span class="ic">${icon('clock')}</span><div><small>Giờ làm việc</small>${DEV ? todo() : 'Thứ 2 – Thứ 7'}</div></li>
+        <li><span class="ic">${icon('clock')}</span><div><small>Giờ làm việc</small>Thứ 2 – Thứ 7</div></li>
       </ul>
       <h2 class="h3" style="margin-top:28px">Kênh chính thức &amp; cộng đồng</h2>
       <ul class="channels">${[...C.socials, ...C.communities].map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="ic">${icon(x.icon)}</span><span><b>${esc(x.label)}</b><small>${esc(x.note || ({ facebook: 'Facebook', youtube: 'YouTube', tiktok: 'TikTok', threads: 'Threads' })[x.icon])}</small></span>${icon('arrow')}</a></li>`).join('')}</ul>
-      <iframe title="Bản đồ văn phòng Phinfit" src="${C.mapEmbed}" style="width:100%;height:260px;border:0;border-radius:14px;margin-top:24px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
     <form id="contactForm" class="form contact-card" data-lead-form data-type="contact" novalidate>
       <h2 class="h3" style="margin:0">Gửi yêu cầu tư vấn</h2>

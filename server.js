@@ -168,6 +168,6 @@ app.get('/admin/orders.csv', adminAuth, (req, res) => {
 });
 
 app.use((req, res) => html(res, views.notFound(), 404));
-app.use((err, req, res, next) => { console.error(err); res.status(500).type('html').send(views.notFound('Có lỗi xảy ra', 'Hệ thống đang gặp sự cố, vui lòng thử lại hoặc gọi hotline 0338 725 103.')); });
+app.use((err, req, res, next) => { console.error(err); res.status(500).type('html').send(views.notFound('Có lỗi xảy ra', 'Hệ thống đang gặp sự cố, vui lòng thử lại hoặc gọi hotline 037 222 3054.')); });
 
 app.listen(PORT, '0.0.0.0', () => console.log(`Phinfit đang chạy tại http://localhost:${PORT}`));

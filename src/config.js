@@ -8,13 +8,13 @@ module.exports = {
   company: {
     name: 'Công ty TNHH Martech M&T Group',
     taxCode: env.TAX_CODE || '',                       // TODO: Mã số thuế
-    address: 'Lô 12 DV09 KĐT Tây Nam Linh Đàm, phường Hoàng Liệt, Hà Nội',
-    hotline: '0338 725 103',
-    hotlineRaw: '0338725103',
-    email: 'marketing@themeal.vn',
-    website: 'themeal.vn',
-    websiteUrl: 'https://www.themeal.vn/',
-    facebook: 'https://facebook.com/themeal.vn',
+    address: 'Số 4, ngách 25 ngõ 97 Khương Trung, Thanh Xuân, Hà Nội',
+    hotline: '037 222 3054',
+    hotlineRaw: '0372223054',
+    email: 'phinfitapp@gmail.com',
+    website: 'Phinfit.com',
+    websiteUrl: 'https://phinfit.com/',
+    facebook: 'https://facebook.com/phinfit',
     zalo: env.ZALO_URL || 'https://zalo.me/0338725103', // TODO: xác nhận số Zalo OA
     socials: [
       { icon: 'facebook', label: 'Fanpage the Meal', url: 'https://www.facebook.com/themeal.vn' },
@@ -33,7 +33,7 @@ module.exports = {
       { icon: 'tiktok', label: 'Ăn không nhầm', note: 'TikTok', url: 'https://www.tiktok.com/@ankhongnham' },
       { icon: 'tiktok', label: 'Ăn Ngon Giữ Dáng', note: 'TikTok', url: 'https://www.tiktok.com/@n.ngon.gi.dng' }
     ],
-    mapEmbed: 'https://www.google.com/maps?q=KĐT+Tây+Nam+Linh+Đàm,+Hoàng+Liệt,+Hà+Nội&output=embed'
+    mapEmbed: 'https://www.google.com/maps?q=Ngõ+97+Khương+Trung,+Thanh+Xuân,+Hà+Nội&output=embed'
   },
   // Phí vận chuyển: null = "Nhân viên xác nhận khi gọi chốt đơn". Đặt số (VND) để tính cố định.
   shippingFee: env.SHIPPING_FEE ? Number(env.SHIPPING_FEE) : null,
