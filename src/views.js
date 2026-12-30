@@ -105,21 +105,15 @@ function footer() {
         <div class="socials">${social.map(([h, i, l]) => `<a href="${esc(h)}" target="_blank" rel="noopener" aria-label="${l}">${icon(i)}</a>`).join('')}</div>
       </div>
       <div>
-        <h3>Sản phẩm</h3>
-        <ul>${products.map(p => `<li><a href="${u('/san-pham/' + p.slug)}">${p.name}</a></li>`).join('')}
-        <li><a href="${u('/san-pham/meal-ring-active#tab-size')}">Hướng dẫn chọn size</a></li><li><a href="${u('/hop-tac')}">Hợp tác đại lý</a></li></ul>
-      </div>
-      <div>
-        <h3>Chính sách</h3>
-        <ul>${POLICIES.map(p => `<li><a href="${u('/chinh-sach/' + p.slug)}">${p.title}</a></li>`).join('')}</ul>
-      </div>
-      <div>
         <h3>Liên hệ</h3>
         <ul>
           <li>${esc(C.name)}</li>
-          <li>${esc(C.address)}</li>
+          <li>Địa chỉ: ${esc(C.address)}</li>
           <li><a href="tel:${C.hotlineRaw}">Hotline: ${C.hotline}</a></li>
-          <li><a href="mailto:${C.email}">${C.email}</a></li>
+          <li><a href="mailto:${C.email}">Email: ${C.email}</a></li>
+          <li><a href="${C.facebook}" target="_blank" rel="noopener">Fanpage: facebook.com/phinfit</a></li>
+          <li><a href="${C.websiteUrl}" target="_blank" rel="noopener">Website: ${C.website}</a></li>
+          <li>Giờ làm việc: ${C.hours}</li>
           <li>MST: ${C.taxCode ? esc(C.taxCode) : todo()}</li>
         </ul>
       </div>
@@ -328,7 +322,7 @@ function home() {
       <span class="eyebrow">Thiết bị + App + Kiến thức</span>
       <h2 class="h2">Không chỉ đo — <span class="hl">hiểu và làm đúng.</span></h2>
       <p class="lead">Nâng cao kiến thức dinh dưỡng và thể chất cùng các kênh nội dung và cộng đồng của the Meal: video, sách, mẹo ăn uống và nhóm thảo luận cùng hàng nghìn người cùng mục tiêu.</p>
-      <a class="btn btn-primary" href="${C.socials[2].url}" target="_blank" rel="noopener">${icon('youtube')} Xem kênh YouTube the Meal</a>
+      <a class="btn btn-primary" href="${C.socials.find(x => x.icon === 'youtube').url}" target="_blank" rel="noopener">${icon('youtube')} Xem kênh YouTube the Meal</a>
     </div>
     <ul class="channels">
       ${[...C.socials.filter(x => x.icon === 'youtube'), ...C.communities].map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="ic">${icon(x.icon)}</span><span><b>${esc(x.label)}</b><small>${esc(x.note || 'YouTube')}</small></span>${icon('arrow')}</a></li>`).join('')}
@@ -593,15 +587,7 @@ function contactPage() {
   <p class="lead">Cần chọn size, so sánh sản phẩm hay mua số lượng lớn làm quà tặng doanh nghiệp? Để lại thông tin — Phinfit sẽ gọi lại cho bạn.</p></div>
   <div class="split" style="align-items:start;padding-bottom:96px">
     <div class="contact-card">
-      <ul class="info-list">
-        <li><span class="ic">${icon('pin')}</span><div><small>Địa chỉ</small>${esc(C.address)}</div></li>
-        <li><span class="ic">${icon('phone')}</span><div><small>Hotline</small><a href="tel:${C.hotlineRaw}">${C.hotline}</a></div></li>
-        <li><span class="ic">${icon('mail')}</span><div><small>Email</small><a href="mailto:${C.email}">${C.email}</a></div></li>
-        <li><span class="ic">${icon('facebook')}</span><div><small>Fanpage</small><a href="${C.facebook}" target="_blank" rel="noopener">facebook.com/phinfit</a></div></li>
-        <li><span class="ic">${icon('globe')}</span><div><small>Website</small><a href="${C.websiteUrl}" target="_blank" rel="noopener">${C.website}</a></div></li>
-        <li><span class="ic">${icon('clock')}</span><div><small>Giờ làm việc</small>Thứ 2 – Thứ 7</div></li>
-      </ul>
-      <h2 class="h3" style="margin-top:28px">Kênh chính thức &amp; cộng đồng</h2>
+      <h2 class="h3" style="margin-top:0">Kênh chính thức &amp; cộng đồng</h2>
       <ul class="channels">${[...C.socials, ...C.communities].map(x => `<li><a href="${esc(x.url)}" target="_blank" rel="noopener"><span class="ic">${icon(x.icon)}</span><span><b>${esc(x.label)}</b><small>${esc(x.note || ({ facebook: 'Facebook', youtube: 'YouTube', tiktok: 'TikTok', threads: 'Threads' })[x.icon])}</small></span>${icon('arrow')}</a></li>`).join('')}</ul>
     </div>
     <form id="contactForm" class="form contact-card" data-lead-form data-type="contact" novalidate>

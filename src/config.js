@@ -15,8 +15,10 @@ module.exports = {
     website: 'Phinfit.com',
     websiteUrl: 'https://phinfit.com/',
     facebook: 'https://facebook.com/phinfit',
+    hours: 'Thứ 2 – Thứ 7',
     zalo: env.ZALO_URL || 'https://zalo.me/0338725103', // TODO: xác nhận số Zalo OA
     socials: [
+      { icon: 'facebook', label: 'Fanpage Phinfit', url: 'https://facebook.com/phinfit' },
       { icon: 'facebook', label: 'Fanpage the Meal', url: 'https://www.facebook.com/themeal.vn' },
       { icon: 'facebook', label: 'The Meal - Giải pháp chăm sóc sức khoẻ', url: 'https://web.facebook.com/themealsolution' },
       { icon: 'youtube', label: 'YouTube the Meal', url: 'https://www.youtube.com/@theMealvn' },
